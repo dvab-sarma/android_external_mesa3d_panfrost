@@ -262,8 +262,11 @@ struct pan_image_usage {
    /* Image frequently updated with host data. */
    bool frequent_host_updates;
 
-   /* Scanout image. */
-   bool scanout;
+   // /* Scanout image. */
+   //change here
+   // bool scanout;
+   bool legacy_scanout;
+   bool wsi;
 };
 
 static inline enum pan_mod_support

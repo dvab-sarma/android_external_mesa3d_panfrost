@@ -1816,7 +1816,7 @@ cc_library_shared {
         "meson_generated/src/panfrost/vulkan/panvk_tracepoints.c",
     ],
     cflags: ["-DVK_USE_PLATFORM_ANDROID_KHR"],
-    ldflags: ["-Wl,--build-id=sha1"],
+    ldflags: ["-Wl,--build-id=sha1","-Wl,-Bsymbolic",],
     shared_libs: [
         "libcutils",
         "libdrm",
@@ -1824,6 +1824,7 @@ cc_library_shared {
         "liblog",
         "libnativewindow",
         "libsync",
+        "libui",
         "libz",
     ],
     static_libs: [
@@ -2135,7 +2136,11 @@ cc_library_static {
 
 cc_library_static {
     name: "mesa3d-panfrost_src_util_u_gralloc_lib_mesa_u_gralloc_a",
-    srcs: ["src/util/u_gralloc/*.c"],
+    srcs: ["src/util/u_gralloc/*.c",
+    "src/util/u_gralloc/u_gralloc_imapper5_api.cpp",
+    ],
+    cflags: ["-DUSE_IMAPPER4_METADATA_API"],
+    shared_libs: ["libui"],
     local_include_dirs: [
         "include",
         "include/android_stub",
@@ -3905,6 +3910,7 @@ cc_library_shared {
         "-DHAVE_MINCORE",
         "-D_EGL_NATIVE_PLATFORM=_EGL_PLATFORM_ANDROID",
     ],
+    ldflags: ["-Wl,-Bsymbolic"],
     shared_libs: [
         "libcutils",
         "libdrm",
@@ -3913,6 +3919,7 @@ cc_library_shared {
         "liblog",
         "libnativewindow",
         "libsync",
+        "libui",
         "libz",
     ],
     static_libs: [
@@ -3946,7 +3953,9 @@ cc_library_shared {
         "meson_generated/src/util",
         "meson_generated/src/util/format",
     ],
+
     relative_install_path: "egl",
+    header_libs: ["libnativebase_headers"],
     defaults: ["mesa3d-desktop-panvk-defaults"],
 }
 
@@ -4039,14 +4048,14 @@ cc_defaults {
         "-DTHREAD_SANITIZER=0",
         "-DUSE_GCC_ATOMIC_BUILTINS",
         "-DUSE_LIBGLVND=0",
-        "-DVIDEO_CODEC_AV1DEC=0",
+        "-DVIDEO_CODEC_AV1DEC=1",
         "-DVIDEO_CODEC_AV1ENC=0",
         "-DVIDEO_CODEC_H264DEC=0",
         "-DVIDEO_CODEC_H264ENC=0",
         "-DVIDEO_CODEC_H265DEC=0",
         "-DVIDEO_CODEC_H265ENC=0",
         "-DVIDEO_CODEC_VC1DEC=0",
-        "-DVIDEO_CODEC_VP9DEC=0",
+        "-DVIDEO_CODEC_VP9DEC=1",
         "-D_FILE_OFFSET_BITS=64",
         "-D_GNU_SOURCE",
         "-D__STDC_CONSTANT_MACROS",
