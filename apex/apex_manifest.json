@@ -1,0 +1,5 @@
+{
+    "name": "com.android.hardware.vulkan.panfrost",
+    "version": 1,
+    "vendorBootstrap": true
+}

@@ -1,0 +1,36 @@
+//
+// Copyright (C) 2025 Venkata Atchuta Bheemeswara Sarma Darbha
+// Copyright (C) 2025 KonstaKANG
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+linker_config {
+    name: "android.hardware.vulkan.panfrost-linker-config",
+    src: "apex_linkerconfig.json",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "android.hardware.vulkan.panfrost.rc",
+    src: "android.hardware.vulkan.panfrost.rc",
+    installable: false,
+}
+
+apex {
+    name: "com.android.hardware.vulkan.panfrost",
+    manifest: "apex_manifest.json",
+    file_contexts: "apex_file_contexts",
+    key: "com.android.hardware.key",
+    certificate: ":com.android.hardware.certificate",
+    updatable: false,
+    vendor: true,
+
+    prebuilts: [
+        "android.hardware.vulkan.panfrost-linker-config",
+        "android.hardware.vulkan.panfrost.rc",
+    ],
+    native_shared_libs: [
+        "vulkan.panfrost",
+    ],
+}

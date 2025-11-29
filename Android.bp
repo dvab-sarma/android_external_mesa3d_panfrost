@@ -1795,8 +1795,7 @@ cc_library_shared {
 }
 
 cc_library_shared {
-    name: "vulkan_panfrost",
-    stem: "vulkan.panfrost",
+    name: "vulkan.panfrost",
     srcs: [
         "src/panfrost/vulkan/panvk_android.c",
         "src/panfrost/vulkan/panvk_buffer.c",
@@ -1922,6 +1921,7 @@ cc_library_shared {
         "meson_generated/src/vulkan/util",
         "meson_generated/src/vulkan/wsi",
     ],
+    soc_specific: true,
     relative_install_path: "hw",
     afdo: true,
     defaults: ["mesa3d-desktop-panvk-defaults"],
