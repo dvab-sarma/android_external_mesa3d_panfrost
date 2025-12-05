@@ -2,5 +2,5 @@
 # But the vulkan apex is okay because it's bootstrap APEX.
 # For bootstrap APEXes, `on init` is the earliest available trigger.
 on init
-    setprop ro.hardware.vulkan panfrost
     setprop ro.vulkan.apex com.android.hardware.vulkan.panfrost
+    setprop ro.hardware.vulkan panfrost
